@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "Rename this file to default_params.json and edit it. default_params.json is gitignored.",
+    "Command-line arguments override these values.",
+    "Use forward slashes or doubled backslashes in paths",
+    "set archive_dir to null to skip archiving."
+  ],
+  "src": "C:/Users/location/of/audio/file",
+  "audio_dir": "C:/Users/you/Obsidian/MyVault/Audio Logs/Audio Logs - Files",
+  "notes_dir": "C:/Users/you/Obsidian/MyVault/Audio Logs/Audio Logs - Transcriptions",
+  "archive_dir": "//nas/share/audio-logs-archive",
+  "settle": 10,
+  "ext": [
+    ".m4a",
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".opus",
+    ".aac",
+    ".flac",
+    ".amr",
+    ".3gp"
+  ],
+  "model": "turbo",
+  "language": null,
+  "time_limit": null,
+  "archive_days": 30,
+  "nas_timeout": 15,
+  "no_checksum": false
+}
