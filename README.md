@@ -2,8 +2,8 @@
 
 I have started using my Samsung's phone's voice recorder while I'm out for walks. Think like Star Trek's Captian's Log. I wanted to transcribe my notes to text and automatically add them to my Obsidian notebook.
 
-So I compiled a few Python scripts to do it. They move notes to my obsidian folder, transcribe them with Whisper, and write a Markdown note
-into my vault. Everything runs on my own computer. 
+So I made a few Python scripts, they move notes to my obsidian folder, transcribe them with whisper, and write a Markdown note
+into my vault.
 
 ## How it works
 
@@ -39,7 +39,7 @@ Archive folder on the NAS           ← archive_dir
 
 I set up a windows Task Scheduler event to run `obsidian_vtt.py` which runs those steps in order
 
-Nextcloud is how the files get to my computer. Syncthing, Dropbox, OneDrive, or plugging your phone in would all work the same, as long as the recordings end up in a `src` folder.
+Nextcloud is what i use to move the files to the computer. Syncthing, Dropbox, OneDrive, or plugging your phone in would all work the same, as long as the recordings end up in a `src` folder.
 
 ## The scripts
 
@@ -47,13 +47,6 @@ Nextcloud is how the files get to my computer. Syncthing, Dropbox, OneDrive, or 
 - **`voice_to_text_converter.py`** transcribes each recording into a note with some frontmatter (date recorded, length, which Whisper model was used) and an embed of the audio. The note remembers which audio file it came from, so you can rename it to whatever you want. If I later switch to a bigger Whisper model, it redoes the notes that were made with a smaller one.
 - **`archive_audio_logs.py`** is used to move old audio files out of my Obsidian vault. After a set number of days (30) it copies the audio to an archive folder (mine is on a NAS), checks the copy, updates the note to link to the archived file, and then deletes the original. If the NAS isn't reachable it does nothing and tries again next run.
 - **`obsidian_vtt.py`** runs all of the above in order.
-
-## Setup
-
-```bash
-pip install -r requirements.txt
-cp default_params.example.json default_params.json
-```
 
 ## Configuration
 
@@ -85,14 +78,6 @@ python obsidian_vtt.py
 python obsidian_vtt.py --model small --time-limit 90
 ```
 
-Each script should be able to run on its own, and they all take `--help`. The converter and archiver have a `--dry-run` option, which is worth using the first time.
+Each script should be able to run on its own, and they all take `--help`. The converter and archiver have a `--dry-run` option.
 
-The recording date comes from the filename. My recorder names files like `Voice_241031_142530.m4a` (`yyMMdd_HHmmss`). If yours doesn't, transcription still works, but the note won't have a recorded date and the archiver will leave that file alone.
-
-## Privacy
-
-These are personal recordings, so I wanted to be careful with them:
-
-- Transcription happens locally. The only time anything goes over the network is Whisper's one-time model download, plus your own NAS if you use the archive step.
-- The logs (in `logs/` next to the scripts) list filenames and paths, but never what you said.
-- The `.gitignore` keeps audio files, logs, and your `default_params.json` out of git. Keep your vault outside this folder anyway.
+The recording date comes from the filename. My recorder names files like `Voice_241031_142530.m4a` (`yyMMdd_HHmmss`). If yours doesn't, transcription still works, but the note won't have a recorded date and the archiver will leave that file alone. 
